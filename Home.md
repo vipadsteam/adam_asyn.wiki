@@ -26,15 +26,15 @@ adam_asyn是由最基础的tasker组成，每注册到服务链实现接口IServ
 
 目前服务链支持几种模式：
 
-1：简单的链式服务
+1：简单的链式服务（/adam/request1?param=123）
 
 ![](https://github.com/vipadsteam/adam_asyn/blob/master/pic/chain3.png)
 
-2：嵌套的链式服务
+2：嵌套的链式服务（/adam/request2?param=123）
 
 ![](https://github.com/vipadsteam/adam_asyn/blob/master/pic/chain4.png)
 
-3：串联的链式服务
+3：串联的链式服务（/adam/request5?param=123）
 
 ![](https://github.com/vipadsteam/adam_asyn/blob/master/pic/chain5.png)
 
