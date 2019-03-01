@@ -15,10 +15,14 @@ E>可以嫁接在Spring MVC、 Dubbox、或者任何RPC框架上，很好地与C
 
 F>支持服务端全异步，解耦请求与处理线程的关系
 
+G>支持背压模式
+
 简介：
 adam_asyn是由最基础的tasker组成，每注册到服务链实现接口IService的称为一个服务，服务里任何一个doService、doSuccess、doFail、doComplete的方法都是为一个tasker，因此每个服务也是由4个tasker组成，服务之间是根据@ServiceType的相同值串联起来称为一个服务链，服务链内的执行顺序则由@ServiceOrder来决定，而如果tasker运行中如果抛出Exception,则可以根据ServiceFailRetryTimes来对服务进行重做（不鼓励使用）。@ServiceErrorCode则是约束错误code，该服务处产生的错误code（被写入resultVo）的code必须是ServiceErrorCode上注册的数值最为前缀。
 
-adam_asyn是adam的全异步版本，请求与线程进行剥离，没有了主线程的概念。如果一个请求响应速度为1s的情况下理论上有依赖主线程来进行请求处理的在24core的主机上（大概是1000个线程）最大响应tps为1000，但是剥离了主线程概念后可以达到2000甚至100000以上。
+adam_asyn是adam的全异步版本，请求与线程进行剥离，没有了主线程的概念。如果一个请求响应速度为1s的情况下理论上有依赖主线程来进行请求处理的在24core的主机上（大概是1000个线程）最大响应tps为1000，但是剥离了主线程概念后可以达到2000甚至10000以上。
+
+在全异步模式下面，由于下游的性能下滑导致和上游速度产生差距，因此必须要开启背压才能解决//TODO待写
 
 标准流程：
 
