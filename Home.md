@@ -13,6 +13,8 @@ D>各种小工具，如快速UUID生成，URLEncode等
 
 E>可以嫁接在Spring MVC、 Dubbox、或者任何RPC框架上，很好地与C层剥离，无耦合
 
+F>支持服务端全异步，解耦请求与处理线程的关系
+
 简介：
 adam_asyn是由最基础的tasker组成，每注册到服务链实现接口IService的称为一个服务，服务里任何一个doService、doSuccess、doFail、doComplete的方法都是为一个tasker，因此每个服务也是由4个tasker组成，服务之间是根据@ServiceType的相同值串联起来称为一个服务链，服务链内的执行顺序则由@ServiceOrder来决定，而如果tasker运行中如果抛出Exception,则可以根据ServiceFailRetryTimes来对服务进行重做（不鼓励使用）。@ServiceErrorCode则是约束错误code，该服务处产生的错误code（被写入resultVo）的code必须是ServiceErrorCode上注册的数值最为前缀。
 
