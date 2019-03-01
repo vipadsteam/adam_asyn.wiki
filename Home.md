@@ -40,3 +40,6 @@ adam_asyn是由最基础的tasker组成，每注册到服务链实现接口IServ
 
 ![](https://github.com/vipadsteam/adam_asyn/blob/master/pic/chain5.png)
 
+全异步的线程模型：
+
+![](https://github.com/vipadsteam/adam_asyn/blob/master/pic/adam_线程模型.png)
