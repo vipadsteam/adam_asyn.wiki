@@ -3,7 +3,7 @@ adam_asyn是个可以支持全异步流程处理的框架，参考RXjava模式�
 
 测试用例spring-boot搭建的地址：https://github.com/vipadsteam/adam_mvc_test_demo
 
-A>分布式事务使用基于Base理论，支持TCC、saga、Best Efforts 2PC模式，可以使用doService、doSuccess、doFail、doComplete实现大并发场景下事务处理
+A>分布式事务使用基于Base理论，支持TCC、saga、Best Efforts 2PC,seata模式，可以使用doService、doSuccess、doFail、doComplete实现大并发场景下事务处理
 
 B>基于专家领域模型思想（DDD\CQRS）及RXjava思想的一种实现
 
